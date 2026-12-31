@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Clipper Sync</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Web Clipper</h1>
+        <p class="subtitle">Local-first + Supabase Sync</p>
+      </div>
+      <button id="toggleSettingsBtn" class="icon-btn" title="API Settings">⚙️</button>
+    </header>
+
+    <section id="settingsPanel" class="card hidden">
+      <h2>API Settings</h2>
+      <label class="field">
+        <span>Backend URL</span>
+        <input id="apiUrlInput" type="url" placeholder="http://127.0.0.1:8000" />
+      </label>
+      <label class="field">
+        <span>X-API-Key</span>
+        <input id="apiKeyInput" type="password" placeholder="Enter your API key" />
+      </label>
+      <button id="saveSettingsBtn" class="btn secondary">Save Settings</button>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>Clip Content</h2>
+        <span id="selectionBadge" class="badge">Page Title</span>
+      </div>
+      <form id="clipForm">
+        <label class="field">
+          <span>Title</span>
+          <input id="titleInput" type="text" required placeholder="Page title" />
+        </label>
+        <label class="field">
+          <span>Content</span>
+          <textarea id="contentInput" rows="4" required placeholder="Selected text or page title"></textarea>
+        </label>
+        <label class="field">
+          <span>URL</span>
+          <input id="urlInput" type="url" placeholder="https://..." />
+        </label>
+        <button id="submitBtn" type="submit" class="btn primary">Save Clip</button>
+      </form>
+      <div id="statusMessage" class="status hidden"></div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>Saved Items</h2>
+        <button id="refreshBtn" class="link-btn" type="button">Refresh</button>
+      </div>
+      <ul id="itemsList" class="items-list">
+        <li class="empty">No items loaded yet.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

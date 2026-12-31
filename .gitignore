@@ -1,0 +1,27 @@
+# Environment & Secrets
+.env
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Local Database & Logs
+*.db
+*.sqlite
+*.sqlite3
+backend/data/
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build / Packaging
+*.zip
